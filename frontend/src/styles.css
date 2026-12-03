@@ -1,0 +1,152 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1f2937;
+  background: #f3f5f9;
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: #2563eb; color: #fff;
+  display: grid; place-items: center; font-weight: 600; font-size: 18px;
+}
+.brand-title { font-size: 18px; font-weight: 600; }
+.brand-subtitle { color: #6b7280; font-size: 12px; margin-top: 2px; }
+
+.tabs { display: flex; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 4px; }
+.tabs button {
+  border: 0; background: transparent; padding: 8px 16px; border-radius: 7px;
+  color: #6b7280; cursor: pointer;
+}
+.tabs button.active { background: #2563eb; color: #fff; }
+
+.app-main { min-height: 620px; }
+
+.chat-panel, .admin-panel {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .04);
+  overflow: hidden;
+}
+
+.chat-header, .admin-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid #eef0f4;
+}
+.chat-title { font-size: 15px; font-weight: 600; }
+.chat-subtitle { color: #8b93a1; font-size: 12px; margin-top: 2px; }
+
+.state-pill {
+  padding: 4px 10px; border-radius: 999px; font-size: 11px;
+  background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe;
+}
+.state-await_user_confirm { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.state-refund_created, .state-approved { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.state-await_agent_review { background: #fefce8; color: #a16207; border-color: #fef08a; }
+.state-closed, .state-cancelled, .state-rejected { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+.quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 20px; background: #fafbfc; border-bottom: 1px solid #eef0f4; }
+.quick {
+  border: 1px solid #dbe1ea; background: #fff; color: #475569;
+  padding: 6px 10px; border-radius: 999px; cursor: pointer; font-size: 12px;
+}
+.quick:hover:not(:disabled) { border-color: #2563eb; color: #2563eb; }
+
+.message-list { height: 430px; overflow-y: auto; padding: 18px 20px; background: #fbfcfe; }
+.message { display: flex; flex-direction: column; margin-bottom: 14px; max-width: 78%; }
+.message.user { margin-left: auto; align-items: flex-end; }
+.message.assistant { align-items: flex-start; }
+.message-role { font-size: 11px; color: #9ca3af; margin-bottom: 4px; }
+.message-bubble { padding: 10px 14px; border-radius: 12px; line-height: 1.6; white-space: pre-wrap; }
+.message.user .message-bubble { background: #2563eb; color: #fff; border-bottom-right-radius: 3px; }
+.message.assistant .message-bubble { background: #fff; border: 1px solid #e5e7eb; border-bottom-left-radius: 3px; }
+.message-time { font-size: 10px; color: #b6bdc8; margin-top: 4px; }
+
+.info-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; margin: 6px 0 14px; }
+.info-title { font-weight: 600; margin-bottom: 10px; font-size: 13px; }
+.info-grid, .proposal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+.info-grid span, .proposal-grid span { display: block; color: #9ca3af; font-size: 11px; margin-bottom: 2px; }
+.info-grid strong, .proposal-grid strong { font-weight: 500; }
+
+.timeline { display: flex; flex-direction: column; gap: 10px; }
+.timeline-item { display: grid; grid-template-columns: 12px 120px 90px 1fr; gap: 8px; align-items: center; font-size: 12px; }
+.timeline-dot { width: 8px; height: 8px; border-radius: 50%; background: #2563eb; }
+.timeline-time { color: #9ca3af; }
+.timeline-status { font-weight: 500; }
+.timeline-location { color: #6b7280; }
+
+.eligibility { margin: 6px 0 14px; padding: 9px 12px; border-radius: 8px; font-size: 12px; }
+.eligibility.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.eligibility.bad { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+.proposal-card { background: #fff; border: 1px solid #fbbf24; border-radius: 10px; padding: 16px; margin: 8px 0 14px; }
+.proposal-title { font-weight: 600; color: #b45309; margin-bottom: 12px; }
+.proposal-card .amount { color: #dc2626; font-size: 16px; }
+.proposal-actions { display: flex; gap: 10px; margin-top: 14px; }
+.proposal-note { color: #9ca3af; font-size: 11px; margin-top: 10px; }
+
+.btn {
+  border-radius: 8px; padding: 9px 16px; cursor: pointer; border: 1px solid transparent;
+}
+.btn.primary { background: #2563eb; color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #1d4ed8; }
+.btn.ghost { background: #fff; border-color: #dbe1ea; color: #475569; }
+.btn.small { padding: 5px 12px; font-size: 12px; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.trace { border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; margin-top: 8px; }
+.trace summary { cursor: pointer; padding: 9px 12px; color: #64748b; font-size: 12px; }
+.trace-list { padding: 0 12px 12px; }
+.trace-item { border-top: 1px solid #eef0f4; padding: 10px 0; }
+.trace-head { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.trace-tool { font-weight: 500; color: #4338ca; }
+.trace-latency { color: #9ca3af; font-size: 11px; }
+.trace-body div { margin-bottom: 4px; }
+.trace-label { color: #9ca3af; font-size: 11px; margin-right: 6px; }
+.trace code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #475569; word-break: break-all; }
+
+.composer { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid #eef0f4; background: #fff; }
+.composer input { flex: 1; border: 1px solid #dbe1ea; border-radius: 9px; padding: 10px 12px; outline: none; }
+.composer input:focus { border-color: #2563eb; }
+
+.admin-panel { padding-bottom: 12px; }
+.empty { padding: 48px; text-align: center; color: #9ca3af; }
+.refund-table { padding: 12px 20px; }
+.refund-row { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+.refund-main { display: flex; gap: 16px; align-items: center; }
+.refund-main strong { font-weight: 600; }
+.refund-main span { color: #475569; }
+.refund-status { padding: 2px 8px; border-radius: 999px; font-size: 11px; background: #eef2ff; color: #4338ca; }
+.refund-status.pending_review { background: #fefce8; color: #a16207; }
+.refund-status.approved { background: #ecfdf5; color: #047857; }
+.refund-status.rejected { background: #fef2f2; color: #b91c1c; }
+.refund-meta { color: #9ca3af; font-size: 12px; margin: 6px 0 10px; }
+.refund-actions { display: flex; gap: 8px; }
+
+.app-footer { text-align: center; color: #a1a7b2; font-size: 11px; margin-top: 16px; }
+
+@media (max-width: 720px) {
+  .app-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .info-grid, .proposal-grid { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 12px 100px 1fr; }
+  .timeline-location { display: none; }
+}
